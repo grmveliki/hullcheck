@@ -1,0 +1,32 @@
+name: Hullcheck
+description: Finds security holes in websites built with AI and explains how to fix them in plain words.
+branding:
+  icon: shield
+  color: blue
+inputs:
+  path:
+    description: Folder to check
+    default: .
+  fail-on:
+    description: Stop the workflow from this level on (critical, high, medium, low or none)
+    default: high
+  sarif:
+    description: File name for GitHub code scanning. Leave empty to skip it.
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: npm ci --prefix "$GITHUB_ACTION_PATH" --omit=dev --ignore-scripts --no-audit --no-fund --silent
+    - shell: bash
+      env:
+        CHECK_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        SARIF: ${{ inputs.sarif }}
+      run: |
+        args=("$CHECK_PATH" --fail-on "$FAIL_ON" --summary="$RUNNER_TEMP/hullcheck.md")
+        if [ -n "$SARIF" ]; then args+=("--sarif=$SARIF"); fi
+        code=0
+        node "$GITHUB_ACTION_PATH/bin/hullcheck.js" "${args[@]}" || code=$?
+        if [ -f "$RUNNER_TEMP/hullcheck.md" ]; then cat "$RUNNER_TEMP/hullcheck.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        exit "$code"

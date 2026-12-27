@@ -1,0 +1,42 @@
+{
+  "name": "hullcheck",
+  "version": "1.0.0",
+  "description": "Finds security holes in websites built with AI and explains how to fix them in plain words.",
+  "type": "module",
+  "bin": {
+    "hullcheck": "bin/hullcheck.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "action.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/rules.test.js test/scan.test.js",
+    "check": "node bin/hullcheck.js . --offline"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "vibe-coding",
+    "sast",
+    "nextjs",
+    "supabase",
+    "ai",
+    "lovable",
+    "cursor",
+    "claude"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@babel/parser": "^7.28.0"
+  }
+}

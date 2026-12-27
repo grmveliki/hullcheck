@@ -1,0 +1,16 @@
+{
+  "name": "leaky-shop",
+  "private": true,
+  "description": "A shop full of security holes, made to test Hullcheck. Never put it online.",
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "@supabase/supabase-js": "2.45.0",
+    "@supabase/ssr": "0.5.1",
+    "stripe": "16.0.0",
+    "openai": "4.60.0",
+    "axios": "1.6.0",
+    "jsonwebtoken": "9.0.2",
+    "react-cozy-blanket-ui": "^1.0.0"
+  }
+}

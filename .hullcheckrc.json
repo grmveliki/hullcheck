@@ -1,0 +1,4 @@
+{
+  // The example shop and the tests are full of holes on purpose.
+  "ignore": ["examples/**", "test/**"]
+}

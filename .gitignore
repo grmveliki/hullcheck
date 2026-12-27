@@ -1,0 +1,8 @@
+node_modules/
+.env*
+!.env.example
+hullcheck-report.html
+hullcheck-fixes.md
+hullcheck.json
+hullcheck.sarif
+hullcheck-summary.md
